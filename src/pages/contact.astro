@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FreelanceNote from '../components/FreelanceNote.astro';
 import contact from '../content/pages/contact.json';
 ---
 
 <BaseLayout
   title="Contact — jnutterdev"
-  description="Get in touch about a project, job opportunity, or collaboration."
+  description="Get in touch about a full-time role, or to talk about how something was built."
   hideCTA
 >
   <section class="section">
@@ -50,7 +51,7 @@ import contact from '../content/pages/contact.json';
               class="form-textarea"
               id="message"
               name="message"
-              placeholder="Tell me about your project..."
+              placeholder="Tell me about the role, or ask me anything..."
               required
             ></textarea>
           </div>
@@ -70,6 +71,10 @@ import contact from '../content/pages/contact.json';
               <span>{contact.status_label}</span><br />
               {contact.status_sub}
             </div>
+          </div>
+          <div class="aside-block">
+            <div class="aside-block__label">Freelance</div>
+            <FreelanceNote />
           </div>
           <div class="aside-block">
             <div class="aside-block__label">Links</div>

@@ -142,6 +142,7 @@ export default defineConfig({
             label: 'Status',
             options: [
               { label: 'Active', value: 'active' },
+              { label: 'Coming soon', value: 'coming-soon' },
               { label: 'Archived', value: 'archived' },
             ],
           },
