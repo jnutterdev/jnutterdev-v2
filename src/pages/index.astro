@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { getVisiblePosts } from '../lib/blog-posts';
 import home from '../content/pages/home.json';
 
 const allProjects = await getCollection('projects');
@@ -8,7 +9,7 @@ const projects = allProjects
   .sort((a, b) => b.data.order - a.data.order)
   .slice(0, 5);
 
-const allPosts = await getCollection('blog');
+const allPosts = await getVisiblePosts();
 const posts = allPosts
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 4);

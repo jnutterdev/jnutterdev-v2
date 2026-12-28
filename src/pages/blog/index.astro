@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import { getVisiblePosts } from '../../lib/blog-posts';
 
-const allPosts = await getCollection('blog');
+const allPosts = await getVisiblePosts();
 const posts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
 const allTags = [...new Set(posts.flatMap(p => p.data.tags))].sort();
