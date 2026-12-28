@@ -4,12 +4,12 @@ import about from '../content/pages/about.json';
 ---
 
 <BaseLayout title="About — jnutterdev" description="Full Stack Developer based in Decatur, GA. I build React interfaces, PHP backends, Astro sites, and the CI/CD pipelines that keep them running.">
-  <section class="section">
+  <section class="section section--page about-section">
     <div class="wrap">
       <div class="article-header">
         <div class="article-header__meta">About</div>
         <div class="article-header__title-row">
-          <h1 class="article-header__title" style="white-space: pre-line">{about.heading}</h1>
+          <h1 class="article-header__title article-header__title--about">{about.heading}</h1>
           {about.profile_image && (
             <img
               src={about.profile_image}

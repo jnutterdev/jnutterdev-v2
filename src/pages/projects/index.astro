@@ -9,14 +9,11 @@ const allTech = [...new Set(projects.flatMap(p => p.data.tech))].sort();
 ---
 
 <BaseLayout title="Projects — jnutterdev" description="A portfolio of full stack projects — React, PHP, Astro, CI/CD, and more.">
-  <section class="section">
+  <section class="section section--page">
     <div class="wrap">
       <div class="article-header">
         <div class="article-header__meta">Work</div>
-        <h1 class="article-header__title">
-          All<br />
-          Projects.
-        </h1>
+        <h1 class="article-header__title">All Projects.</h1>
       </div>
 
       <div class="filter-bar" id="filter-bar">
