@@ -1240,6 +1240,11 @@ img {
   line-height: 1.7;
 }
 
+.cta-strip .cta-sub + .freelance-note {
+  margin-top: 16px;
+  color: var(--cream-mid);
+}
+
 .cta-strip .btn--primary {
   background: radial-gradient(
       ellipse 100% 100% at 0% 0%,
@@ -1574,6 +1579,12 @@ img {
   max-width: 600px;
 }
 
+.text-link {
+  color: var(--tn-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .about-aside {
   position: sticky;
   top: calc(var(--nav-h) + 32px);
@@ -1813,6 +1824,15 @@ img {
   }
   .hero__letterform {
     font-size: clamp(12rem, 50vw, 18rem);
+  }
+
+  /* Sized so long domain names, which can't wrap, fit on one line */
+  .project-card__title,
+  .project-card--large .project-card__title {
+    font-size: clamp(1.25rem, 6.5vw, 2rem);
+  }
+  .article-header__title--project {
+    font-size: clamp(1.5rem, 8vw, 2.8rem);
   }
 
   .post-row {

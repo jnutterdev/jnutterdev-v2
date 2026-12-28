@@ -12,6 +12,17 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
+
+const isComingSoon = project.data.status === 'coming-soon';
+const statusHeading = isComingSoon
+  ? 'Coming soon'
+  : project.data.status === 'active' ? 'Active project' : 'Archived';
+const statusLabels = {
+  active: 'Active',
+  'coming-soon': 'Coming soon',
+  archived: 'Archived',
+  draft: 'Draft',
+};
 ---
 
 <BaseLayout title={`${project.data.title} — jnutterdev`} description={project.data.description} ogImage={project.data.thumbnail}>
@@ -19,10 +30,10 @@ const { Content } = await render(project);
     <div class="article-header">
       <a href="/projects" class="article-header__back">Projects</a>
       <div class="article-header__meta">
-        {project.data.status === 'active' ? 'Active project' : 'Archived'}
+        {statusHeading}
         {project.data.featured && ' — Featured'}
       </div>
-      <h1 class="article-header__title">{project.data.title}</h1>
+      <h1 class="article-header__title article-header__title--project">{project.data.title}</h1>
     </div>
   </div>
 
@@ -84,7 +95,7 @@ const { Content } = await render(project);
         <div class="aside-block">
           <div class="aside-block__label">Status</div>
           <div class="aside-readout">
-            <span style="text-transform: capitalize;">{project.data.status}</span>
+            <span>{project.data.status && statusLabels[project.data.status]}</span>
           </div>
         </div>
       </aside>
