@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
 import { getVisiblePosts } from '../lib/blog-posts';
+import { getVisibleProjects } from '../lib/projects';
 import home from '../content/pages/home.json';
 
-const allProjects = await getCollection('projects');
+const allProjects = await getVisibleProjects();
 const projects = allProjects
   .sort((a, b) => b.data.order - a.data.order)
   .slice(0, 5);
